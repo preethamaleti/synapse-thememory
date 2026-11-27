@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synapse — Intelligent Clipboard for macOS</title>
+  <meta name="description" content="Synapse is an ultra-fast, intelligent clipboard for macOS. Built with Swift, SQLite WAL, Apple Vision OCR, and auto-paste. 0% idle CPU. Universal for Apple Silicon & Intel.">
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Synapse — Intelligent Clipboard for macOS">
+  <meta property="og:description" content="Ultra-fast native Swift clipboard with instant auto-paste, Apple Vision OCR, and private on-device SQLite search. 0% idle CPU.">
+  <meta property="og:image" content="assets/app-icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Synapse — Intelligent Clipboard for macOS">
+  <meta name="twitter:description" content="Ultra-fast native Swift clipboard with instant auto-paste, Apple Vision OCR, and private on-device SQLite search. 0% idle CPU.">
+  <meta name="twitter:image" content="assets/app-icon.png">
+
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+  <!-- Apple Global Navigation -->
+  <nav class="apple-nav" id="global-nav">
+    <div class="container apple-nav-container">
+      <a href="#" class="nav-brand" id="brand-link">
+        <img src="assets/app-icon.png" alt="Synapse" class="nav-icon" width="26" height="26">
+        <span>Synapse</span>
+      </a>
+
+      <ul class="apple-nav-links">
+        <li><a href="#playground">Try Live</a></li>
+        <li><a href="#features">Architecture</a></li>
+        <li><a href="#activity-monitor">Performance</a></li>
+        <li><a href="#install">Installation</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="downloads/Synapse-1.0.0.dmg" class="nav-btn track-download" id="nav-download" download="Synapse-1.0.0.dmg">
+          Download
+        </a>
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Apple-style Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="#playground" class="mobile-nav-link">Try Live</a></li>
+        <li><a href="#features" class="mobile-nav-link">Architecture</a></li>
+        <li><a href="#activity-monitor" class="mobile-nav-link">Performance</a></li>
+        <li><a href="#install" class="mobile-nav-link">Installation</a></li>
+        <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section with macOS Sequoia Scenic Wallpaper Stage -->
+  <header class="hero-section" id="overview">
+    <div class="container">
+      <span class="eyebrow">Synapse for macOS</span>
+      <h1 class="headline-large hero-title">Clipboard history.<br>Engineered for Mac.</h1>
+      
+      <p class="body-large">
+        Ultra-fast native Swift clipboard with instant auto-paste, Apple Vision text recognition, and private on-device SQLite search. Built with 0% idle CPU.
+      </p>
+
+      <div class="hero-actions">
+        <a href="downloads/Synapse-1.0.0.dmg" class="apple-btn-primary track-download" id="hero-download" download="Synapse-1.0.0.dmg">
+          Download v1.0.0 (Free)
+        </a>
+        <a href="#playground" class="apple-btn-secondary" id="hero-learn-more">
+          Try the interactive simulator &rsaquo;
+        </a>
+      </div>
+
+      <!-- Tactile Keyboard Shortcut Badge -->
+      <div class="keyboard-pill-strip" id="hotkey-trigger" title="Click to trigger HUD simulation">
+        <span class="key-cap">Hold ⌘ Command + V</span>
+        <span>Click to test shortcut</span>
+      </div>
+
+      <!-- macOS Sequoia Ambient Wallpaper Stage -->
+      <div class="wallpaper-canvas" id="wallpaper-stage">
+        <div class="hud-window" id="hud-window">
+          <!-- macOS Window Titlebar -->
+          <div class="hud-titlebar">
+            <div class="hud-traffic-lights">
+              <div class="traffic-light tl-close"></div>
+              <div class="traffic-light tl-min"></div>
+              <div class="traffic-light tl-max"></div>
+            </div>
+
+            <div class="hud-search-container">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" class="hud-search-input" id="search-input" placeholder="Search clips, app:Xcode, type:image, is:pinned..." readonly>
+            </div>
+
+            <span class="hud-shortcut-badge">Hold ⌘V</span>
+          </div>
+
+          <!-- Segmented Control Tabs -->
+          <div class="hud-segmented-bar" id="hud-tabs">
+            <button class="segment-btn active" data-filter="all" id="tab-all">All</button>
+            <button class="segment-btn" data-filter="code" id="tab-code">Code</button>
+            <button class="segment-btn" data-filter="images" id="tab-images">Images</button>
+            <button class="segment-btn" data-filter="links" id="tab-links">Links</button>
+            <button class="segment-btn" data-filter="pinned" id="tab-pinned">Pinned</button>
+          </div>
+
+          <!-- Dynamic Items List -->
+          <div class="hud-rows" id="hud-rows-list">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <!-- Statusbar -->
+          <div class="hud-statusbar">
+            <span>Hold <kbd>⌘V</kbd> to open • Single-press <kbd>⌘V</kbd> or <kbd>↵</kbd> to auto-paste</span>
+            <span><kbd>⌘1</kbd>–<kbd>⌘9</kbd> Quick Paste</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Creative "Try It Live" Playground -->
+  <section class="playground-section" id="playground">
+    <div class="container">
+      <div class="playground-header">
+        <span class="eyebrow">Interactive Simulator</span>
+        <h2 class="headline-medium">See the intelligence in action.</h2>
+        <p class="body-medium" style="margin-top: 8px;">
+          Click any scenario below to see how Synapse intercepts, sanitizes, formats, and auto-pastes in real time.
+        </p>
+      </div>
+
+      <div class="playground-grid">
+        <!-- Interactive Trigger Cards -->
+        <div class="trigger-cards">
+          <div class="trigger-card active" data-sim="url" id="sim-card-url">
+            <div class="trigger-tag tag-url">Smart Action</div>
+            <div class="trigger-title">Clean Tracking URLs</div>
+            <div class="trigger-desc">Strips utm_source, fbclid, and referral trackers in 1 click.</div>
+          </div>
+
+          <div class="trigger-card" data-sim="ocr" id="sim-card-ocr">
+            <div class="trigger-tag tag-ocr">Apple Vision</div>
+            <div class="trigger-title">On-Device Vision OCR</div>
+            <div class="trigger-desc">Extracts selectable text from screenshots without cloud APIs.</div>
+          </div>
+
+          <div class="trigger-card" data-sim="code" id="sim-card-code">
+            <div class="trigger-tag tag-code">Syntax Intelligence</div>
+            <div class="trigger-title">Instant Code & Language Detection</div>
+            <div class="trigger-desc">The moment you copy, Synapse recognizes the exact language — Swift, Python, TypeScript, Rust, Go, or SQL.</div>
+          </div>
+
+          <div class="trigger-card" data-sim="secret" id="sim-card-secret">
+            <div class="trigger-tag tag-token">Security</div>
+            <div class="trigger-title">Credential Masking</div>
+            <div class="trigger-desc">Masks API tokens and excludes secrets from search index.</div>
+          </div>
+        </div>
+
+        <!-- Simulation Live Stage -->
+        <div class="simulation-stage">
+          <div class="sim-editor-titlebar">
+            <div class="sim-app-badge">
+              <span id="sim-icon">🔗</span>
+              <span id="sim-app-name">Safari • Captured URL</span>
+            </div>
+            <span style="font-size: 11.5px; color: var(--text-tertiary);" id="sim-status">Processed locally in 0.8ms</span>
+          </div>
+
+          <div class="sim-output-box" id="sim-output-content">
+            <!-- Dynamic Content Injected by JS -->
+          </div>
+
+          <div class="sim-action-banner" id="sim-action-banner">
+            <span id="sim-banner-text">✓ Stripped 5 tracking parameters (?utm_source, ?fbclid, etc.)</span>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <button class="clipboard-bridge-btn" id="sim-copy-native-btn" title="Copy this into your Mac clipboard to test Synapse live">
+                Copy to Mac Clipboard 📋
+              </button>
+              <button class="apple-btn-primary" style="padding: 6px 14px; font-size: 12px;" id="sim-paste-btn">
+                Auto-Paste Now ↵
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Measured Performance Results (Clean Apple Results Showcase) -->
+  <section class="monitor-section" id="activity-monitor">
+    <div class="container">
+      <div class="section-intro" style="text-align: center; max-width: 680px; margin: 0 auto 36px;">
+        <span class="eyebrow">Verified Results</span>
+        <h2 class="headline-medium">Engineered for speed. Built for Mac.</h2>
+      </div>
+
+      <div class="results-banner">
+        <div class="result-stat-item">
+          <div class="result-stat-num">0.0%</div>
+          <div class="result-stat-title">Idle CPU</div>
+          <div class="result-stat-desc">Zero background battery drain when dormant</div>
+        </div>
+
+        <div class="result-stat-item">
+          <div class="result-stat-num">&lt; 1ms</div>
+          <div class="result-stat-title">Search Speed</div>
+          <div class="result-stat-desc">Instant SQLite FTS5 query latency across 10k clips</div>
+        </div>
+
+        <div class="result-stat-item">
+          <div class="result-stat-num">20MB</div>
+          <div class="result-stat-title">Memory Footprint</div>
+          <div class="result-stat-desc">Lean native Swift runtime, zero webview bloat</div>
+        </div>
+
+        <div class="result-stat-item">
+          <div class="result-stat-num">100%</div>
+          <div class="result-stat-title">On-Device Privacy</div>
+          <div class="result-stat-desc">Zero cloud data transmission, completely offline</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apple Bento Grid Showcase -->
+  <section class="bento-section" id="features">
+    <div class="container">
+      <div class="section-intro" style="margin-bottom: 40px;">
+        <span class="eyebrow">Precision Architecture</span>
+        <h2 class="headline-medium">Every detail, considered.</h2>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Feature Card 1 -->
+        <div class="bento-card col-6">
+          <div>
+            <div class="stat-label">Apple Vision Framework</div>
+            <h3 class="card-title">On-device text recognition.</h3>
+            <p class="card-desc">Extract text from copied screenshots and photos locally using Apple Vision. Extracted text is indexed into search without transmitting data to any cloud.</p>
+          </div>
+        </div>
+
+        <!-- Feature Card 2 -->
+        <div class="bento-card col-6">
+          <div>
+            <div class="stat-label">Auto-Paste Keystroke Synthesis</div>
+            <h3 class="card-title">Paste in a single click.</h3>
+            <p class="card-desc">Select any snippet or press Enter. The panel closes, your previous app refocuses, and the content is pasted without pressing ⌘V again.</p>
+          </div>
+        </div>
+
+        <!-- Feature Card 3 -->
+        <div class="bento-card col-6">
+          <div>
+            <div class="stat-label">Smart Actions</div>
+            <h3 class="card-title">Transform on demand.</h3>
+            <p class="card-desc">Clean tracking URLs, format JSON and SQL, convert cases, and generate local extractive summaries using Apple NaturalLanguage.</p>
+          </div>
+        </div>
+
+        <!-- Feature Card 4 -->
+        <div class="bento-card col-6">
+          <div>
+            <div class="stat-label">Data Security</div>
+            <h3 class="card-title">Automatic credential masking.</h3>
+            <p class="card-desc">API tokens, passwords, and cards are automatically detected, masked, and omitted from search indexes for complete privacy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Setup -->
+  <section class="install-section" id="install">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Get Started</span>
+        <h2 class="headline-medium">Set up in three steps.</h2>
+      </div>
+
+      <div class="steps-row">
+        <div class="apple-step">
+          <span class="step-badge">01</span>
+          <h3>Download the DMG</h3>
+          <p>Download the lightweight 2.6 MB release directly from this page.</p>
+        </div>
+
+        <div class="apple-step">
+          <span class="step-badge">02</span>
+          <h3>Drag to /Applications</h3>
+          <p>Mount the disk image and drag Synapse into your Applications folder.</p>
+        </div>
+
+        <div class="apple-step">
+          <span class="step-badge">03</span>
+          <h3>Launch with Hold ⌘V</h3>
+          <p>Hold ⌘V for ~350ms to summon Synapse. Grant Accessibility permissions to enable auto-pasting.</p>
+        </div>
+      </div>
+
+      <!-- macOS Gatekeeper First-Launch Security Notice -->
+      <div class="security-advisory-card">
+        <div class="advisory-header">
+          <div class="advisory-icon-wrap">
+            <span class="advisory-warning-icon">⚠️</span>
+          </div>
+          <div class="advisory-header-text">
+            <div class="advisory-badge">macOS Gatekeeper Notice</div>
+            <h3 class="advisory-title">First Launch: Seeing "“Synapse” Not Opened"?</h3>
+            <p class="advisory-desc">
+              In modern macOS (Sequoia & Sonoma), Apple shows a security dialog for apps downloaded outside the App Store (<em>"Apple could not verify “Synapse” is free of malware"</em>). Choose <strong>either method below</strong> to open it:
+            </p>
+          </div>
+        </div>
+
+        <div class="advisory-options-grid">
+          <!-- Option 1: 1-Click Terminal Command -->
+          <div class="advisory-option-box highlight-box">
+            <div class="option-pill">Method 1 • Fastest (1-Click)</div>
+            <h4 class="option-title">Run Terminal Command</h4>
+            <p class="option-cmd-desc">Open <strong>Terminal</strong> (via Spotlight <kbd>⌘ Space</kbd>) and paste this single command:</p>
+            <div class="terminal-strip-card">
+              <code class="terminal-cmd-code" id="terminal-cmd">xattr -cr /Applications/Synapse.app</code>
+              <button class="terminal-copy-btn" id="copy-cmd-btn" title="Copy to clipboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <div class="option-note">⚡ Strips the browser quarantine flag. You can now double-click Synapse normally!</div>
+            <div class="post-cmd-guide" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(0, 0, 0, 0.08);">
+              <p class="option-cmd-desc" style="margin-bottom: 6px; font-weight: 600; color: var(--text-headline);">After running this command:</p>
+              <ol class="option-steps" style="margin-bottom: 0;">
+                <li>Open <strong>Finder &rarr; Applications &rarr; Right-click Synapse &rarr; Open</strong></li>
+                <li>Then enable <strong>Auto-Paste permission</strong> when prompted in System Settings</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Option 2: System Settings Open Anyway -->
+          <div class="advisory-option-box">
+            <div class="option-pill">Method 2 • No Terminal (macOS Settings)</div>
+            <h4 class="option-title">System Settings &rarr; "Open Anyway"</h4>
+            <ol class="option-steps">
+              <li>On the warning prompt, click <strong>Done</strong>.</li>
+              <li>Open <strong>System Settings &rarr; Privacy &amp; Security</strong>.</li>
+              <li>Scroll down to the <strong>Security</strong> section.</li>
+              <li>Next to <em>"Synapse was blocked..."</em>, click <strong>Open Anyway</strong>.</li>
+              <li>Enter your password/Touch ID and click <strong>Open</strong>.</li>
+            </ol>
+            <div class="option-note">✓ Required only on the very first launch. macOS remembers your trust forever.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apple Clean FAQ Accordion -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Questions & Answers</span>
+        <h2 class="headline-medium">Frequently asked.</h2>
+      </div>
+
+      <div class="apple-faq-list">
+        <div class="apple-faq-row" id="faq-1">
+          <div class="faq-title-bar">
+            <span>⚠️ Why does macOS show "“Synapse” Not Opened"?</span>
+            <span class="faq-chevron">+</span>
+          </div>
+          <div class="faq-content">
+            <p>Synapse is a free, 100% offline open-source project without an Apple Developer certificate. On macOS Sequoia and Sonoma, Apple displays a security prompt (<em>"Apple could not verify Synapse is free of malware"</em>) for all direct downloads.</p>
+            <p style="margin-top: 10px;"><strong>Two easy ways to open it:</strong></p>
+            <ul style="margin-top: 6px; padding-left: 20px; line-height: 1.6;">
+              <li><strong>Fastest (Terminal):</strong> Run <code>xattr -cr /Applications/Synapse.app</code> to immediately remove the quarantine flag.</li>
+              <li><strong>No Terminal (System Settings):</strong> Click <em>Done</em> &rarr; open <em>System Settings &gt; Privacy &amp; Security</em> &rarr; scroll to Security &rarr; click <strong>Open Anyway</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="apple-faq-row" id="faq-2">
+          <div class="faq-title-bar">
+            <span>Why is Accessibility permission required?</span>
+            <span class="faq-chevron">+</span>
+          </div>
+          <div class="faq-content">
+            Accessibility permissions allow Synapse to synthesize the <code>⌘V</code> keystroke into your active application when you click a clip or press Enter. All clipboard data remains strictly local on your Mac.
+          </div>
+        </div>
+
+        <div class="apple-faq-row" id="faq-3">
+          <div class="faq-title-bar">
+            <span>Which macOS versions and Macs are supported?</span>
+            <span class="faq-chevron">+</span>
+          </div>
+          <div class="faq-content">
+            Synapse is compiled as an Apple Universal 2 binary supporting both Apple Silicon (M1, M2, M3, M4) and Intel Macs running macOS 12 Monterey, macOS 13 Ventura, macOS 14 Sonoma, or macOS 15 Sequoia.
+          </div>
+        </div>
+
+        <div class="apple-faq-row" id="faq-4">
+          <div class="faq-title-bar">
+            <span>How does the search syntax work?</span>
+            <span class="faq-chevron">+</span>
+          </div>
+          <div class="faq-content">
+            You can enter plain text or use smart filters: <code>app:Xcode</code>, <code>type:image</code>, <code>type:code</code>, <code>is:pinned</code>, <code>has:ocr</code>, or quoted strings like <code>"exact phrase"</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apple Minimalist Footer -->
+  <footer class="apple-footer">
+    <div class="container">
+      <p>Synapse is a free, open-source native macOS application. Built with Swift, SwiftUI, AppKit, SQLite, and Vision.</p>
+      <div class="footer-nav">
+        <span>Copyright &copy; 2026 Synapse. All rights reserved.</span>
+        <ul class="footer-links">
+          <li><a href="downloads/Synapse-1.0.0.dmg" class="track-download" download="Synapse-1.0.0.dmg">Download</a></li>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#playground">Try Live</a></li>
+          <li><a href="#features">Architecture</a></li>
+          <li><a href="#install">Installation</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimalist Toast -->
+  <div class="minimal-toast" id="minimal-toast">Command copied</div>
+
+  <!-- Secret Owner Download Indicator (Zero UI until secret password is typed) -->
+  <div class="secret-metric-pill" id="secret-metric-pill" title="Click to dismiss">
+    <span class="secret-metric-icon">⚡</span>
+    <span class="secret-metric-num" id="secret-metric-val">--</span>
+    <span class="secret-metric-label">Downloads</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "synapse-mac-website",
+  "version": "1.0.0",
+  "description": "Synapse for macOS - Official Product Website and Netlify Telemetry Functions",
+  "scripts": {
+    "dev": "python3 -m http.server 8080 --directory website",
+    "build": "echo 'Production assets ready for Vercel deployment'"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.0.0",
+    "@vercel/analytics": "^2.0.1"
+  }
+}

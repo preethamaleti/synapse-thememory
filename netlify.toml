@@ -1,0 +1,13 @@
+[build]
+  publish = "website"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/download"
+  to = "/.netlify/functions/download"
+  status = 200
+
+[[redirects]]
+  from = "/api/metrics"
+  to = "/.netlify/functions/metrics"
+  status = 200

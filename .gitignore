@@ -1,0 +1,23 @@
+# Swift / Swift Package Manager
+.build/
+.build-tools/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+
+# macOS System
+.DS_Store
+**/.DS_Store
+
+# Node / Web
+node_modules/
+*/node_modules/
+.vercel/
+
+# Build artifacts
+build/Synapse.app
+build/*.zip
+
+# Keep downloads DMG tracked for Vercel CDN deployment
+!website/downloads/*.dmg
+!build/*.dmg
