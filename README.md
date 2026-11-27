@@ -1,6 +1,6 @@
 # Synapse: Native macOS Clipboard Manager & On-Demand Intelligence Engine
 
-Synapse (Smart-ClipBoard) is an ultra-fast, privacy-first, local-first clipboard management platform engineered natively for macOS (macOS 12.0+). Built with Swift 6, SwiftUI, AppKit, and embedded SQLite (WAL mode with FTS5 full-text indexing), Synapse eliminates the heavy resource consumption of Electron-based utilities by operating on an event-driven, lazy-computation architecture: measured 0.0% CPU utilization at idle, sub-2 millisecond search latency, and zero cloud telemetry.
+Synapse (`synapse-thememory`) is an ultra-fast, privacy-first, local-first clipboard management platform engineered natively for macOS (macOS 12.0+). Built with Swift 6, SwiftUI, AppKit, and embedded SQLite (WAL mode with FTS5 full-text indexing), Synapse eliminates the heavy resource consumption of Electron-based utilities by operating on an event-driven, lazy-computation architecture: measured 0.0% CPU utilization at idle, sub-2 millisecond search latency, and zero cloud telemetry.
 
 ---
 
@@ -148,7 +148,7 @@ app:Safari type:url "design tokens"
 ## Repository Structure
 
 ```text
-Smart-ClipBoard/
+synapse-thememory/
 |-- Sources/
 |   |-- MemoryClipCore/               # Core Framework (Domain, DB, Services)
 |   |   |-- Clipboard/
@@ -224,8 +224,8 @@ Smart-ClipBoard/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/preethamaleti/Smart-ClipBoard.git
-   cd Smart-ClipBoard
+   git clone https://github.com/preethamaleti/synapse-thememory.git
+   cd synapse-thememory
    ```
 
 2. Compile debug binaries:
